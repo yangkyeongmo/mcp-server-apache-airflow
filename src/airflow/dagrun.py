@@ -41,6 +41,7 @@ async def post_dag_run(
     execution_date: Optional[datetime] = None,
     logical_date: Optional[datetime] = None,
     note: Optional[str] = None,
+    conf: Optional[Dict[str, Any]] = None,
     # state: Optional[str] = None,  # TODO: add state
 ) -> List[Union[types.TextContent, types.ImageContent, types.EmbeddedResource]]:
     # Build kwargs dictionary with only non-None values
@@ -59,6 +60,8 @@ async def post_dag_run(
         kwargs["logical_date"] = logical_date
     if note is not None:
         kwargs["note"] = note
+    if conf is not None:
+        kwargs["conf"] = conf
 
     # Create DAGRun without read-only fields
     dag_run = DAGRun(**kwargs)
