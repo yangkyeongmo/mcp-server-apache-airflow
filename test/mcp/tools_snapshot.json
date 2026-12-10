@@ -2483,6 +2483,19 @@
     "post_dag_run": {
       "inputSchema": {
         "properties": {
+          "conf": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Conf"
+          },
           "dag_id": {
             "title": "Dag Id",
             "type": "string"
